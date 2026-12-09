@@ -229,14 +229,24 @@ def api_alert_send():
 # ── Startup ───────────────────────────────────────────────────────
 
 db.init_db()
-if not config.DISABLE_MQTT:
-    mqtt_client.start()
+
+
+@app.before_request
+def _ensure_mqtt():
+    # Started from the serving process, not at import: Render runs gunicorn with
+    # --preload, which imports this module in the master and then forks. An MQTT
+    # thread started at import stays in the master, so the worker would never
+    # see a connection. The platform health check makes the first request.
+    if not config.DISABLE_MQTT:
+        mqtt_client.start()
 
 
 def main() -> None:
     log.info("TrueFlood backend - broker %s:%d, API on :%d, demo=%s, layer 3: %s",
              config.BROKER, config.MQTT_PORT, config.API_PORT, config.DEMO_MODE,
              weather.configured_nodes() or "no NODE_COORDS set")
+    if not config.DISABLE_MQTT:
+        mqtt_client.start()
     app.run(host="0.0.0.0", port=config.API_PORT, debug=False, use_reloader=False)
 
 
