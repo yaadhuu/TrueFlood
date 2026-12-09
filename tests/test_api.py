@@ -58,11 +58,9 @@ def client(bridge):
 
 STORM = {
     "water_level_m": 3.4, "rainfall_24h_mm": 180.0, "soil_moisture_pct": 95.0,
-    "flow_velocity_ms": 8.0, "turbidity_ntu": 900.0,
 }
 CALM = {
     "water_level_m": 0.4, "rainfall_24h_mm": 3.0, "soil_moisture_pct": 45.0,
-    "flow_velocity_ms": 0.8, "turbidity_ntu": 90.0,
 }
 
 
@@ -91,11 +89,6 @@ def test_alert_send_never_returns_200_without_credentials(client):
                         json={"node_id": "x", "to": ALLOWED_NUMBER},
                         headers=headers)
         assert r.status_code != 200
-
-
-def test_test_alert_requires_secret(client):
-    r = client.post("/api/test-alert", json={})
-    assert r.status_code in (401, 503)
 
 
 def test_global_send_budget_caps_outbound(bridge):

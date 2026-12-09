@@ -46,8 +46,7 @@ was measured against a trivial baseline, and on the demo data it lost.
 | `backend/db.py` | SQLite storage |
 | `ml_pipeline/train.py` | Demo model: trains and compares against baselines |
 | `ml_pipeline/train_real.py` | Real-data model: USGS + Open-Meteo, NWS flood-stage label |
-| `monitoring/drift.py` | Checks whether live data still looks like training data |
-| `tests/` | 46 tests: rules, API, firmware/backend agreement |
+| `tests/` | 45 tests: rules, API, firmware/backend agreement |
 
 ## The three decision layers (`predict.py`)
 
@@ -142,7 +141,6 @@ to beat on a slow river.
 | Dashboard alert needs a **key** + **allowlisted number** | Otherwise anyone could send messages from your Twilio account. |
 | WhatsApp → **SMS fallback** | WhatsApp fails for boring reasons (sandbox expired) unrelated to the flood. |
 | **Regional check** | Two live nodes elevated at once is a regional event; shown as context. |
-| **Drift monitor** (PSI) | Warns when live data stops looking like training data. |
 | Exactly **one worker** | The MQTT connection and per-node memory live in one process; two workers = duplicate alerts. |
 
 ## Likely interview questions

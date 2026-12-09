@@ -40,7 +40,7 @@ This dataset is synthetic and scale-matched to the Wokwi simulation for demo con
 
 ## Training feature ranges
 
-Used by `monitoring/drift.py` and by the Layer-2 out-of-distribution check in `backend/predict.py`.
+Used by the Layer-2 out-of-distribution check in `backend/predict.py`.
 
 | Feature | min | p01 | mean | p99 | max |
 |---|---|---|---|---|---|

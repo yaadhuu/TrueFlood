@@ -6,8 +6,8 @@ All nodes share this wiring; each node is told apart only by the NODE_ID
 the pin numbers here and in sketch.ino in sync - tests/test_firmware_sync.py
 checks that.
 
-Sensor roster (hardware refresh)
---------------------------------
+Sensor roster
+-------------
     HC-SR04        water level, downward-facing over the channel bed
     potentiometer  rainfall intensity   (tipping-bucket gauge sim)
     potentiometer  ground saturation    (capacitive probe sim)
@@ -15,11 +15,6 @@ Sensor roster (hardware refresh)
     DHT22          relative humidity + temperature
     LCD1602 (I2C)  local status readout
     3x LED + buzzer  local alarm stack
-
-Flow-velocity and turbidity sensors were REMOVED in this refresh. They were
-two of the five features the trained model consumed, so removing them is not
-a firmware-only change -- see MODEL_CARD.md. The model was
-retrained without them rather than being fed silent 0.0 defaults.
 
 Board / pin naming
 ------------------

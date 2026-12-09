@@ -42,7 +42,6 @@ ALLOWED_ORIGINS = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "*").split(",
                    if o.strip()] or ["*"]
 DEMO_MODE = _flag("DEMO_MODE")                      # enables POST /api/simulate
 DASHBOARD_KEY = os.getenv("DASHBOARD_KEY", "")      # header for /api/alert/send
-TEST_SECRET = os.getenv("TEST_SECRET", "")          # header for /api/test-alert
 WEB_CONCURRENCY = int(os.getenv("WEB_CONCURRENCY", "1"))
 MAX_HISTORY = 20                                    # readings returned per node
 

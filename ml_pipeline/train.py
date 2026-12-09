@@ -17,7 +17,7 @@ What this does that the previous trainer did not
    unless --no-gate is passed.  This is the check that would have caught the
    original model shipping while losing to a one-liner.
 5. Writes model_card.json / MODEL_CARD.md including `feature_ranges`, which
-   monitoring/drift.py and backend/predict.py's OOD check both read.
+   backend/predict.py's out-of-distribution check reads.
 
 Usage:
     python ml_pipeline/train.py               # gate enforced
@@ -343,8 +343,7 @@ def write_markdown_card(card: dict, path: str = CARD_MD) -> None:
         "",
         "## Training feature ranges",
         "",
-        "Used by `monitoring/drift.py` and by the Layer-2 out-of-distribution "
-        "check in `backend/predict.py`.",
+        "Used by the Layer-2 out-of-distribution check in `backend/predict.py`.",
         "",
         "| Feature | min | p01 | mean | p99 | max |",
         "|---|---|---|---|---|---|",

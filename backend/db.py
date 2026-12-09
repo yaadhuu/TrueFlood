@@ -50,17 +50,13 @@ def init_db():
             water_level_m REAL,
             rainfall_24h_mm REAL,
             soil_moisture_pct REAL,
-            flow_velocity_ms REAL,
-            turbidity_ntu REAL,
             pressure_hpa REAL,
             pressure_trend_hpa_per_hr REAL,
             alert_level TEXT
         )
     ''')
-    # Migration for databases created before the hardware refresh added the
-    # BMP180. flow_velocity_ms / turbidity_ntu are deliberately LEFT in place:
-    # historical rows still hold real readings and dropping the columns would
-    # destroy them. Nothing writes them any more.
+    # Older databases predate the pressure sensor; add its columns in place so
+    # inserts keep working without dropping any existing rows.
     cursor.execute("PRAGMA table_info(telemetry)")
     existing = {row[1] for row in cursor.fetchall()}
     for col in ("pressure_hpa", "pressure_trend_hpa_per_hr"):

@@ -18,9 +18,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from backend.predict import FloodPredictor, SafetyRules  # noqa: E402
 
-# Fixtures follow the post-hardware-refresh telemetry schema: flow_velocity_ms
-# and turbidity_ntu left with their sensors, humidity_pct arrived as a Layer-1
-# input for the storm-front compound rule.
+# Fixtures use the fields a node actually sends; humidity_pct is needed by
+# the storm-front rule.
 CALM = {
     "water_level_m": 0.4,
     "rainfall_24h_mm": 3.0,

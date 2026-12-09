@@ -108,13 +108,13 @@ def _default_recipient() -> str:
 
 
 def send_whatsapp(node_id: str, alert: str, data: dict, *,
-                  force: bool = False, to_override: str | None = None) -> dict:
+                  to_override: str | None = None) -> dict:
     if not config.TWILIO_READY:
         return {"success": False, "error": "Twilio not ready"}
 
     now = time.monotonic()
     with _lock:
-        if not force and now - _last_sent.get(node_id, 0.0) < config.ALERT_COOLDOWN_SEC:
+        if now - _last_sent.get(node_id, 0.0) < config.ALERT_COOLDOWN_SEC:
             return {"success": False, "error": "cooldown"}
         _last_sent[node_id] = now
 
@@ -143,9 +143,9 @@ def send_sms(node_id: str, alert: str, data: dict, *,
 
 
 def send_alert(node_id: str, alert: str, data: dict, *,
-               force: bool = False, to_override: str | None = None) -> dict:
+               to_override: str | None = None) -> dict:
     """WhatsApp, then SMS if WhatsApp failed for a reason other than our own limits."""
-    result = send_whatsapp(node_id, alert, data, force=force, to_override=to_override)
+    result = send_whatsapp(node_id, alert, data, to_override=to_override)
     if (not result["success"]
             and result["error"] not in ("cooldown", "global_budget")
             and config.SMS_FALLBACK_FROM):

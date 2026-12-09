@@ -127,10 +127,8 @@ class SafetyRules:
     # Barometric pressure trend (hPa/hour, BMP180), negative = falling.
     # Meteorological convention: about -1 hPa/hr is a rapid fall signalling an
     # approaching system, and -2.5 hPa/hr is the severe band associated with
-    # flash-flood-producing systems. This replaced the flow-velocity and
-    # turbidity rules when those sensors left the hardware roster, and is a
-    # genuinely better predictor than either: it is the only Layer-1 signal
-    # that can fire BEFORE the water level has moved at all.
+    # flash-flood-producing systems. It is the only Layer-1 signal that can
+    # fire BEFORE the water level has moved at all.
     PRESSURE_FALL_WARNING_HPA_HR = -1.0
     PRESSURE_FALL_SEVERE_HPA_HR = -2.5
 
@@ -280,8 +278,7 @@ class FloodPredictor:
 
     @staticmethod
     def _floats(data: dict) -> dict[str, float]:
-        # Flow velocity and turbidity left the hardware roster; humidity is
-        # now a Layer-1 input (the storm-front compound rule needs it).
+        # Humidity is included because the storm-front rule needs it.
         keys = ["water_level_m", "rainfall_24h_mm", "soil_moisture_pct",
                 "humidity_pct"]
         out = {}
@@ -368,10 +365,6 @@ class FloodPredictor:
         prev = steps[-2] if len(steps) > 1 else cur
 
         # Feature set must match ml_pipeline/train.py's FEATURE_COLS exactly.
-        # discharge_m3s and turbidity_spike went with the sensors that fed
-        # them: discharge was water_level x flow_velocity, which is undefined
-        # without a velocity reading (and was mislabelled anyway - depth x
-        # velocity is m2/s, not m3/s).
         w, r = cur["water_level_m"], cur["rainfall_24h_mm"]
         s = cur["soil_moisture_pct"]
 

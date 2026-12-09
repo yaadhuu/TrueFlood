@@ -226,32 +226,6 @@ def api_alert_send():
     return _twilio_error(result)
 
 
-@app.post("/api/test-alert")
-def api_test_alert():
-    """Send a real test message, skipping ML and MQTT. Needs the X-Test-Key header."""
-    if not config.TEST_SECRET:
-        return jsonify({"error": "TEST_SECRET not configured on server."}), 503
-    if request.headers.get("X-Test-Key", "") != config.TEST_SECRET:
-        return jsonify({"error": "Invalid or missing X-Test-Key header"}), 401
-    if not config.TWILIO_READY:
-        return jsonify({"error": "Twilio credentials not configured on server."}), 503
-
-    node_id = str((request.get_json(silent=True) or {}).get("node_id", "")).strip() or "test-node"
-    sample = {
-        "node_label": "TEST NODE", "water_level_m": 3.4, "rainfall_24h_mm": 180.0,
-        "soil_moisture_pct": 95.0, "pressure_hpa": 996.0,
-        "pressure_trend_hpa_per_hr": -2.8, "humidity_pct": 93.0,
-        "reasons": ["manual test of the Twilio path"],
-    }
-    result = alerts.send_alert(node_id, "ALERT", sample, force=True)
-    if result.get("success"):
-        return jsonify({"sent": True, "sid": result.get("sid"),
-                        "channel": result.get("channel")})
-    if result.get("error") == "global_budget":
-        return jsonify({"sent": False, "error": "global_budget"}), 429
-    return _twilio_error(result)
-
-
 # ── Startup ───────────────────────────────────────────────────────
 
 db.init_db()

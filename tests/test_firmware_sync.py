@@ -54,8 +54,6 @@ SHARED_THRESHOLDS = [
     ("SOIL_SATURATED_PCT", "SOIL_SATURATED_PCT"),
     ("HUMIDITY_STORM_PCT", "HUMIDITY_STORM_PCT"),
     ("RAIN_STARTED_MM", "RAIN_STARTED_MM"),
-    # Flow-velocity and turbidity thresholds went with their sensors in the
-    # hardware refresh; the barometric pair replaced them.
     ("PRESSURE_FALL_WARNING", "PRESSURE_FALL_WARNING_HPA_HR"),
     ("PRESSURE_FALL_SEVERE", "PRESSURE_FALL_SEVERE_HPA_HR"),
 ]
