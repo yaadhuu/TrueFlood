@@ -5,6 +5,11 @@
 [![MQTT](https://img.shields.io/badge/MQTT-paho%202.1-orange?logo=mqtt&logoColor=white)](https://www.hivemq.com/)
 [![scikit-learn](https://img.shields.io/badge/ML-scikit--learn%201.9-orange?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
 
+**Live demo:** [trueflood.vercel.app](https://trueflood.vercel.app) (dashboard) ·
+[API health](https://floodsense-backend-w2y2.onrender.com/api/health). The
+backend is on Render's free tier, so the first load after idle takes about a
+minute.
+
 An ESP32 (Wokwi) sensor mesh publishes over MQTT to a Flask bridge that decides
 an alert level, stores history, and escalates over WhatsApp/SMS. A dashboard
 renders the live state.
